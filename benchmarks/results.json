@@ -1,0 +1,37 @@
+{
+  "test_date": "2026-05-10T05:57:07.944849",
+  "data_file": "C:\\Users\\i7\\Desktop\\auto\\XUNHUAN-MED-CCAUTORESEARCH200.3\\projects\\round_006_20260510_042541\\lab-trend-narrative-generator\\data\\large_dataset.csv",
+  "total_elapsed_seconds": 1.431,
+  "stages": {
+    "data_import": {
+      "stage": "data_import",
+      "elapsed_seconds": 1.181,
+      "record_count": 10000,
+      "records_per_second": 8470.0
+    },
+    "contradiction_detection": {
+      "stage": "contradiction_detection",
+      "elapsed_seconds": 0.068,
+      "record_count": 10000,
+      "contradiction_count": 6248,
+      "records_per_second": 146929.0
+    },
+    "trend_analysis": {
+      "stage": "trend_analysis",
+      "elapsed_seconds": 0.022,
+      "record_count": 10000,
+      "test_code_count": 15,
+      "records_per_second": 458979.0
+    },
+    "report_generation": {
+      "stage": "report_generation",
+      "elapsed_seconds": 0.16,
+      "record_count": 10000,
+      "records_per_second": 62504.0
+    }
+  },
+  "bottleneck": {
+    "stage": "数据导入",
+    "elapsed_seconds": 1.181
+  }
+}

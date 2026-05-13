@@ -1,0 +1,53 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Build
+dist/
+build/
+target/
+*.egg
+
+# Node
+node_modules/
+
+# Coverage
+coverage/
+.coverage
+htmlcov/
+
+# Logs and cache
+logs/
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Data
+data/*.csv
+!data/sample*.csv
+data/batch_reports/
+
+# Next/Nuxt
+.next/
+.nuxt/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+score.json
+*.swp
+*.swo

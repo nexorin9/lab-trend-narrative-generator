@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检验报告矛盾追踪与趋势分析报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --text-color: #212529;
+            --border-color: #dee2e6;
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #0dcaf0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1a1a2e;
+                --card-bg: #16213e;
+                --text-color: #e0e0e0;
+                --border-color: #0f3460;
+                --primary-color: #4d9de0;
+                --success-color: #3d9970;
+                --warning-color: #ffcd39;
+                --danger-color: #e63946;
+                --info-color: #3dc8ff;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+            border-radius: 12px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .patient-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .info-item label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-item span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .card.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .card.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .card.danger {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .card.info {
+            border-left: 4px solid var(--info-color);
+        }
+
+        .card h3 {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .card .value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .card .value.success { color: var(--success-color); }
+        .card .value.warning { color: var(--warning-color); }
+        .card .value.danger { color: var(--danger-color); }
+
+        .card .value .trend {
+            font-size: 1rem;
+            margin-left: 8px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .contradiction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .contradiction-table th,
+        .contradiction-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contradiction-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .contradiction-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .contradiction-table tr:hover td {
+            background: rgba(13, 110, 253, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-danger {
+            background: rgba(220, 53, 69, 0.15);
+            color: var(--danger-color);
+        }
+
+        .badge-warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--warning-color);
+        }
+
+        .badge-info {
+            background: rgba(13, 202, 240, 0.15);
+            color: var(--info-color);
+        }
+
+        .badge-success {
+            background: rgba(25, 135, 84, 0.15);
+            color: var(--success-color);
+        }
+
+        .chart-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-container h3 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        #trendChart {
+            width: 100%;
+            height: 350px;
+        }
+
+        .narrative-section {
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .narrative-section h3 {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .narrative-section p {
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .no-data .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>检验报告矛盾追踪与趋势分析报告</h1>
+            <div class="subtitle">检验矛盾检测 · 趋势追踪 · 智能叙事生成</div>
+        </header>
+
+        <div class="patient-info">
+            <div class="info-item">
+                <label>患者ID</label>
+                <span>{{ patient_id }}</span>
+            </div>
+            <div class="info-item">
+                <label>报告生成时间</label>
+                <span>{{ report_time }}</span>
+            </div>
+            <div class="info-item">
+                <label>检验记录数</label>
+                <span>{{ record_count }}</span>
+            </div>
+            <div class="info-item">
+                <label>时间范围</label>
+                <span>{{ time_range }}</span>
+            </div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="card {% if contradiction_count > 0 %}danger{% else %}success{% endif %}">
+                <h3>矛盾点数量</h3>
+                <div class="value {% if contradiction_count > 0 %}danger{% else %}success{% endif %}">
+                    {{ contradiction_count }}
+                </div>
+            </div>
+            <div class="card {% if severe_count > 0 %}warning{% else %}success{% endif %}">
+                <h3>严重矛盾</h3>
+                <div class="value {% if severe_count > 0 %}warning{% else %}success{% endif %}">
+                    {{ severe_count }}
+                </div>
+            </div>
+            <div class="card info">
+                <h3>异常指标数</h3>
+                <div class="value" style="color: var(--info-color);">{{ abnormal_count }}</div>
+            </div>
+            <div class="card {% if trend_alert_count > 0 %}warning{% else %}success{% endif %}">
+                <h3>趋势预警</h3>
+                <div class="value {% if trend_alert_count > 0 %}warning{% else %}success{% endif %}">
+                    {{ trend_alert_count }}
+                </div>
+            </div>
+        </div>
+
+        {% if contradictions %}
+        <section class="contradiction-section">
+            <h2>矛盾点详情</h2>
+            <table class="contradiction-table">
+                <thead>
+                    <tr>
+                        <th>矛盾类型</th>
+                        <th>检验项目</th>
+                        <th>发生时间</th>
+                        <th>矛盾描述</th>
+                        <th>严重程度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in contradictions %}
+                    <tr>
+                        <td><span class="badge badge-{{ c.type_color }}">{{ c.type }}</span></td>
+                        <td>{{ c.test_name }}</td>
+                        <td>{{ c.time }}</td>
+                        <td>{{ c.description }}</td>
+                        <td><span class="badge badge-{{ c.severity_color }}">{{ c.severity }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+
+        <div class="chart-container">
+            <h3>检验指标趋势图</h3>
+            <div id="trendChart"></div>
+        </div>
+
+        {% if narrative %}
+        <section class="narrative-section">
+            <h3>AI 叙事摘要</h3>
+            <p>{{ narrative }}</p>
+        </section>
+        {% endif %}
+
+        {% if trend_narrative %}
+        <section class="narrative-section">
+            <h3>趋势分析摘要</h3>
+            <p>{{ trend_narrative }}</p>
+        </section>
+        {% endif %}
+
+        {% if not contradictions and not trend_alert_count %}
+        <div class="no-data">
+            <div class="icon">✅</div>
+            <p>未检测到矛盾点，检验数据均在正常范围内。</p>
+        </div>
+        {% endif %}
+
+        <footer>
+            <p>本报告由检验报告矛盾追踪与趋势叙事生成器自动生成</p>
+            <p>生成时间: {{ report_time }} | 版本: v1.0</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize ECharts
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartDom = document.getElementById('trendChart');
+            if (chartDom && typeof echarts !== 'undefined') {
+                const myChart = echarts.init(chartDom);
+
+                const chartOption = {{ chart_data | safe }};
+
+                // Apply theme-aware colors if dark mode
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    chartOption.backgroundColor = 'transparent';
+                    if (chartOption.title) {
+                        chartOption.title.textStyle.color = '#e0e0e0';
+                    }
+                    if (chartOption.legend) {
+                        chartOption.legend.textStyle.color = '#e0e0e0';
+                    }
+                    if (chartOption.xAxis) {
+                        chartOption.xAxis.axisLabel.color = '#e0e0e0';
+                        chartOption.xAxis.axisLine.lineStyle.color = '#0f3460';
+                    }
+                    if (chartOption.yAxis) {
+                        chartOption.yAxis.axisLabel.color = '#e0e0e0';
+                        chartOption.yAxis.axisLine.lineStyle.color = '#0f3460';
+                    }
+                }
+
+                myChart.setOption(chartOption);
+
+                // Responsive resize
+                window.addEventListener('resize', function() {
+                    myChart.resize();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

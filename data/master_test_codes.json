@@ -1,0 +1,410 @@
+{
+  "description": "检验项目主数据映射表（院内编码 ↔ LOINC标准编码）",
+  "version": "1.0",
+  "local_to_standard": {
+    "GLU": {
+      "standard_code": "2345-7",
+      "standard_name": "Glucose",
+      "category": "生化",
+      "chinese_name": "葡萄糖"
+    },
+    "GLU_B": {
+      "standard_code": "2345-7",
+      "standard_name": "Glucose [Mass/volume] in Blood",
+      "category": "生化",
+      "chinese_name": "血糖"
+    },
+    "ALT": {
+      "standard_code": "1742-6",
+      "standard_name": "Alanine aminotransferase",
+      "category": "生化",
+      "chinese_name": "丙氨酸氨基转移酶"
+    },
+    "AST": {
+      "standard_code": "1920-8",
+      "standard_name": "Aspartate aminotransferase",
+      "category": "生化",
+      "chinese_name": "天门冬氨酸氨基转移酶"
+    },
+    "ALP": {
+      "standard_code": "6768-6",
+      "standard_name": "Alkaline phosphatase",
+      "category": "生化",
+      "chinese_name": "碱性磷酸酶"
+    },
+    "GGT": {
+      "standard_code": "2307-6",
+      "standard_name": "Gamma-glutamyltransferase",
+      "category": "生化",
+      "chinese_name": "谷氨酰转肽酶"
+    },
+    "TBIL": {
+      "standard_code": "1975-2",
+      "standard_name": "Bilirubin.total",
+      "category": "生化",
+      "chinese_name": "总胆红素"
+    },
+    "DBIL": {
+      "standard_code": "1976-0",
+      "standard_name": "Bilirubin.direct",
+      "category": "生化",
+      "chinese_name": "直接胆红素"
+    },
+    "CREA": {
+      "standard_code": "2160-0",
+      "standard_name": "Creatinine",
+      "category": "生化",
+      "chinese_name": "肌酐"
+    },
+    "BUN": {
+      "standard_code": "3094-0",
+      "standard_name": "Urea nitrogen",
+      "category": "生化",
+      "chinese_name": "尿素氮"
+    },
+    "UA": {
+      "standard_code": "2484-4",
+      "standard_name": "Uric acid",
+      "category": "生化",
+      "chinese_name": "尿酸"
+    },
+    "TC": {
+      "standard_code": "2093-3",
+      "standard_name": "Cholesterol.total",
+      "category": "生化",
+      "chinese_name": "总胆固醇"
+    },
+    "TG": {
+      "standard_code": "2571-8",
+      "standard_name": "Triglyceride",
+      "category": "生化",
+      "chinese_name": "甘油三酯"
+    },
+    "HDL": {
+      "standard_code": "2085-9",
+      "standard_name": "Cholesterol in HDL",
+      "category": "生化",
+      "chinese_name": "高密度脂蛋白"
+    },
+    "LDL": {
+      "standard_code": "2089-1",
+      "standard_name": "Cholesterol in LDL",
+      "category": "生化",
+      "chinese_name": "低密度脂蛋白"
+    },
+    "K": {
+      "standard_code": "2823-3",
+      "standard_name": "Potassium",
+      "category": "电解质",
+      "chinese_name": "钾"
+    },
+    "NA": {
+      "standard_code": "2951-2",
+      "standard_name": "Sodium",
+      "category": "电解质",
+      "chinese_name": "钠"
+    },
+    "CL": {
+      "standard_code": "2075-0",
+      "standard_name": "Chloride",
+      "category": "电解质",
+      "chinese_name": "氯"
+    },
+    "CA": {
+      "standard_code": "17861-6",
+      "standard_name": "Calcium",
+      "category": "电解质",
+      "chinese_name": "钙"
+    },
+    "MG": {
+      "standard_code": "19123-9",
+      "standard_name": "Magnesium",
+      "category": "电解质",
+      "chinese_name": "镁"
+    },
+    "WBC": {
+      "standard_code": "6690-2",
+      "standard_name": "Leukocytes",
+      "category": "血液",
+      "chinese_name": "白细胞"
+    },
+    "RBC": {
+      "standard_code": "789-8",
+      "standard_name": "Erythrocytes",
+      "category": "血液",
+      "chinese_name": "红细胞"
+    },
+    "HGB": {
+      "standard_code": "718-7",
+      "standard_name": "Hemoglobin",
+      "category": "血液",
+      "chinese_name": "血红蛋白"
+    },
+    "HCT": {
+      "standard_code": "4544-3",
+      "standard_name": "Hematocrit",
+      "category": "血液",
+      "chinese_name": "红细胞比积"
+    },
+    "PLT": {
+      "standard_code": "777-3",
+      "standard_name": "Platelets",
+      "category": "血液",
+      "chinese_name": "血小板"
+    },
+    "PT": {
+      "standard_code": "3473-6",
+      "standard_name": "Prothrombin time",
+      "category": "凝血",
+      "chinese_name": "凝血酶原时间"
+    },
+    "APTT": {
+      "standard_code": "3173-2",
+      "standard_name": "Activated partial thromboplastin time",
+      "category": "凝血",
+      "chinese_name": "活化部分凝血活酶时间"
+    },
+    "FIB": {
+      "standard_code": "49134-7",
+      "standard_name": "Fibrinogen",
+      "category": "凝血",
+      "chinese_name": "纤维蛋白原"
+    },
+    "DD": {
+      "standard_code": "430936009",
+      "standard_name": "D-dimer",
+      "category": "凝血",
+      "chinese_name": "D-二聚体"
+    },
+    "CRP": {
+      "standard_code": "1988-5",
+      "standard_name": "C-reactive protein",
+      "category": "炎症",
+      "chinese_name": "C反应蛋白"
+    },
+    "PCT": {
+      "standard_code": "75244-6",
+      "standard_name": "Procalcitonin",
+      "category": "炎症",
+      "chinese_name": "降钙素原"
+    },
+    "ESR": {
+      "standard_code": "4537-7",
+      "standard_name": "Erythrocyte sedimentation rate",
+      "category": "炎症",
+      "chinese_name": "红细胞沉降率"
+    },
+    "CK_MB": {
+      "standard_code": "76486-3",
+      "standard_name": "Creatine kinase MB",
+      "category": "心肌",
+      "chinese_name": "肌酸激酶MB"
+    },
+    "TNT": {
+      "standard_code": "6598-7",
+      "standard_name": "Troponin T",
+      "category": "心肌",
+      "chinese_name": "肌钙蛋白T"
+    },
+    "MYO": {
+      "standard_code": "30166-0",
+      "standard_name": "Myoglobin",
+      "category": "心肌",
+      "chinese_name": "肌红蛋白"
+    },
+    "NT_proBNP": {
+      "standard_code": "33762-6",
+      "standard_name": "NT-proBNP",
+      "category": "心肌",
+      "chinese_name": "N末端B型利钠肽前体"
+    },
+    "HbA1c": {
+      "standard_code": "4548-4",
+      "standard_name": "Hemoglobin A1c",
+      "category": "代谢",
+      "chinese_name": "糖化血红蛋白"
+    }
+  },
+  "standard_to_local": {
+    "2345-7": {
+      "local_code": "GLU_B",
+      "local_name": "血糖",
+      "category": "生化"
+    },
+    "1742-6": {
+      "local_code": "ALT",
+      "local_name": "丙氨酸氨基转移酶",
+      "category": "生化"
+    },
+    "1920-8": {
+      "local_code": "AST",
+      "local_name": "天门冬氨酸氨基转移酶",
+      "category": "生化"
+    },
+    "6768-6": {
+      "local_code": "ALP",
+      "local_name": "碱性磷酸酶",
+      "category": "生化"
+    },
+    "2307-6": {
+      "local_code": "GGT",
+      "local_name": "谷氨酰转肽酶",
+      "category": "生化"
+    },
+    "1975-2": {
+      "local_code": "TBIL",
+      "local_name": "总胆红素",
+      "category": "生化"
+    },
+    "1976-0": {
+      "local_code": "DBIL",
+      "local_name": "直接胆红素",
+      "category": "生化"
+    },
+    "2160-0": {
+      "local_code": "CREA",
+      "local_name": "肌酐",
+      "category": "生化"
+    },
+    "3094-0": {
+      "local_code": "BUN",
+      "local_name": "尿素氮",
+      "category": "生化"
+    },
+    "2484-4": {
+      "local_code": "UA",
+      "local_name": "尿酸",
+      "category": "生化"
+    },
+    "2093-3": {
+      "local_code": "TC",
+      "local_name": "总胆固醇",
+      "category": "生化"
+    },
+    "2571-8": {
+      "local_code": "TG",
+      "local_name": "甘油三酯",
+      "category": "生化"
+    },
+    "2085-9": {
+      "local_code": "HDL",
+      "local_name": "高密度脂蛋白",
+      "category": "生化"
+    },
+    "2089-1": {
+      "local_code": "LDL",
+      "local_name": "低密度脂蛋白",
+      "category": "生化"
+    },
+    "2823-3": {
+      "local_code": "K",
+      "local_name": "钾",
+      "category": "电解质"
+    },
+    "2951-2": {
+      "local_code": "NA",
+      "local_name": "钠",
+      "category": "电解质"
+    },
+    "2075-0": {
+      "local_code": "CL",
+      "local_name": "氯",
+      "category": "电解质"
+    },
+    "17861-6": {
+      "local_code": "CA",
+      "local_name": "钙",
+      "category": "电解质"
+    },
+    "19123-9": {
+      "local_code": "MG",
+      "local_name": "镁",
+      "category": "电解质"
+    },
+    "6690-2": {
+      "local_code": "WBC",
+      "local_name": "白细胞",
+      "category": "血液"
+    },
+    "789-8": {
+      "local_code": "RBC",
+      "local_name": "红细胞",
+      "category": "血液"
+    },
+    "718-7": {
+      "local_code": "HGB",
+      "local_name": "血红蛋白",
+      "category": "血液"
+    },
+    "4544-3": {
+      "local_code": "HCT",
+      "local_name": "红细胞比积",
+      "category": "血液"
+    },
+    "777-3": {
+      "local_code": "PLT",
+      "local_name": "血小板",
+      "category": "血液"
+    },
+    "3473-6": {
+      "local_code": "PT",
+      "local_name": "凝血酶原时间",
+      "category": "凝血"
+    },
+    "3173-2": {
+      "local_code": "APTT",
+      "local_name": "活化部分凝血活酶时间",
+      "category": "凝血"
+    },
+    "49134-7": {
+      "local_code": "FIB",
+      "local_name": "纤维蛋白原",
+      "category": "凝血"
+    },
+    "430936009": {
+      "local_code": "DD",
+      "local_name": "D-二聚体",
+      "category": "凝血"
+    },
+    "1988-5": {
+      "local_code": "CRP",
+      "local_name": "C反应蛋白",
+      "category": "炎症"
+    },
+    "75244-6": {
+      "local_code": "PCT",
+      "local_name": "降钙素原",
+      "category": "炎症"
+    },
+    "4537-7": {
+      "local_code": "ESR",
+      "local_name": "红细胞沉降率",
+      "category": "炎症"
+    },
+    "76486-3": {
+      "local_code": "CK_MB",
+      "local_name": "肌酸激酶MB",
+      "category": "心肌"
+    },
+    "6598-7": {
+      "local_code": "TNT",
+      "local_name": "肌钙蛋白T",
+      "category": "心肌"
+    },
+    "30166-0": {
+      "local_code": "MYO",
+      "local_name": "肌红蛋白",
+      "category": "心肌"
+    },
+    "33762-6": {
+      "local_code": "NT_proBNP",
+      "local_name": "N末端B型利钠肽前体",
+      "category": "心肌"
+    },
+    "4548-4": {
+      "local_code": "HbA1c",
+      "local_name": "糖化血红蛋白",
+      "category": "代谢"
+    }
+  }
+}

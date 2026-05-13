@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检验报告矛盾追踪与趋势叙事生成器</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header p {
+            opacity: 0.9;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .search-box input {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .search-box button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .search-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .patient-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .info-item .label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .info-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .contradiction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .contradiction-table th,
+        .contradiction-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .contradiction-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+        }
+        .contradiction-table tr:hover {
+            background: #f8f9fa;
+        }
+        .severity-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .severity-high {
+            background: #fee;
+            color: #c00;
+        }
+        .severity-medium {
+            background: #ffeaa7;
+            color: #d63031;
+        }
+        .severity-low {
+            background: #dfe6e9;
+            color: #636e72;
+        }
+        .severity-info {
+            background: #e8f4f8;
+            color: #0984e3;
+        }
+        .chart-container {
+            width: 100%;
+            height: 350px;
+            margin-bottom: 20px;
+        }
+        .trend-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .trend-card {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .trend-up {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            color: white;
+        }
+        .trend-down {
+            background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
+            color: white;
+        }
+        .trend-stable {
+            background: linear-gradient(135deg, #1dd1a1 0%, #10b981 100%);
+            color: white;
+        }
+        .trend-wave {
+            background: linear-gradient(135deg, #feca57 0%, #f9ca24 100%);
+            color: white;
+        }
+        .trend-card .trend-name {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .trend-card .trend-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        .narrative-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #444;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+        .loading::after {
+            content: "";
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .error-message {
+            background: #fee;
+            color: #c00;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 20px;
+            }
+            .search-box {
+                flex-direction: column;
+            }
+            .search-box input,
+            .search-box button {
+                width: 100%;
+            }
+            .contradiction-table {
+                font-size: 0.85rem;
+            }
+            .contradiction-table th,
+            .contradiction-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 检验报告矛盾追踪与趋势叙事生成器</h1>
+            <p>输入患者ID，查询检验矛盾与趋势摘要</p>
+        </div>
+
+        <div class="card">
+            <div class="search-box">
+                <input type="text" id="patientIdInput" placeholder="请输入患者ID（如 P001）" value="P001">
+                <button id="searchBtn" onclick="searchPatient()">查询</button>
+                <button id="batchBtn" onclick="batchProcess()">批量处理</button>
+            </div>
+        </div>
+
+        <div id="resultContainer"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        async function searchPatient() {
+            const patientId = document.getElementById('patientIdInput').value.trim();
+            if (!patientId) {
+                alert('请输入患者ID');
+                return;
+            }
+
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.innerHTML = '<div class="card"><div class="loading">正在查询...</div></div>';
+
+            try {
+                // 尝试调用API
+                const [contradictionRes, trendRes] = await Promise.all([
+                    fetch(`${API_BASE}/api/patient/${encodeURIComponent(patientId)}/contradictions`).catch(() => null),
+                    fetch(`${API_BASE}/api/patient/${encodeURIComponent(patientId)}/trends`).catch(() => null)
+                ]);
+
+                // 如果API不可用，使用模拟数据演示
+                if (!contradictionRes || !trendRes || contradictionRes.status === 404) {
+                    renderDemoData(patientId);
+                    return;
+                }
+
+                const contradictions = await contradictionRes.json();
+                const trends = await trendRes.json();
+
+                renderResults(patientId, contradictions, trends);
+            } catch (error) {
+                // API不可用时显示演示数据
+                renderDemoData(patientId);
+            }
+        }
+
+        function renderDemoData(patientId) {
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.innerHTML = `
+                <div class="card">
+                    <div style="background: #fff3cd; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem;">
+                        ⚠️ API服务未启动（请运行 <code>python -m src.api_server</code>），以下为演示数据
+                    </div>
+                    <div class="patient-info">
+                        <div class="info-item">
+                            <span class="label">患者ID</span>
+                            <span class="value">${patientId}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">检验记录数</span>
+                            <span class="value">12 条</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">矛盾检测</span>
+                            <span class="value" style="color: #e74c3c;">3 项异常</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">趋势摘要</span>
+                            <span class="value" style="color: #27ae60;">2 项上升</span>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">🚨 矛盾检测结果</h3>
+                    <table class="contradiction-table">
+                        <thead>
+                            <tr>
+                                <th>矛盾类型</th>
+                                <th>检验项目</th>
+                                <th>描述</th>
+                                <th>严重性</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>数值矛盾</td>
+                                <td>空腹血糖 (GLU)</td>
+                                <td>2026-03-15 空腹血糖 3.2 mmol/L（偏低），2026-03-22 空腹血糖 8.5 mmol/L（偏高），变化幅度超过 150%</td>
+                                <td><span class="severity-tag severity-high">高危</span></td>
+                            </tr>
+                            <tr>
+                                <td>参考范围违背</td>
+                                <td>血红蛋白 (HGB)</td>
+                                <td>检测值 95 g/L 低于参考范围下限 110 g/L，但未见相应处理医嘱</td>
+                                <td><span class="severity-tag severity-medium">中危</span></td>
+                            </tr>
+                            <tr>
+                                <td>时间矛盾</td>
+                                <td>凝血酶原时间 (PT)</td>
+                                <td>报告时间 2026-04-01 08:30 早于采样时间 2026-04-01 10:15</td>
+                                <td><span class="severity-tag severity-low">低危</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="section-title">📈 趋势分析</h3>
+                    <div class="trend-summary">
+                        <div class="trend-card trend-up">
+                            <div class="trend-name">空腹血糖</div>
+                            <div class="trend-value">↑ 上升</div>
+                        </div>
+                        <div class="trend-card trend-down">
+                            <div class="trend-name">血红蛋白</div>
+                            <div class="trend-value">↓ 下降</div>
+                        </div>
+                        <div class="trend-card trend-stable">
+                            <div class="trend-name">血小板</div>
+                            <div class="trend-value">→ 平稳</div>
+                        </div>
+                        <div class="trend-card trend-wave">
+                            <div class="trend-name">ALT</div>
+                            <div class="trend-value">～ 波动</div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">📊 指标趋势图</h3>
+                    <div id="trendChart" class="chart-container"></div>
+
+                    <h3 class="section-title">💬 AI 叙事摘要</h3>
+                    <div class="narrative-box">
+                        <p><strong>矛盾关注：</strong>患者空腹血糖指标在近一周内从偏低的 3.2 mmol/L 快速上升至 8.5 mmol/L，变化幅度超过 150%，建议关注糖尿病发展趋势，必要时进行 OGGT 检查确认。</p>
+                        <p style="margin-top: 10px;"><strong>趋势解读：</strong>血红蛋白呈持续下降趋势，当前值 95 g/L 已低于参考范围下限，可能存在贫血情况，建议结合临床症状进一步检查。其他指标（血小板）基本稳定。</p>
+                    </div>
+                </div>
+            `;
+
+            // 渲染图表
+            renderTrendChart();
+        }
+
+        function renderResults(patientId, contradictions, trends) {
+            const resultContainer = document.getElementById('resultContainer');
+
+            const contradictionRows = contradictions.length > 0
+                ? contradictions.map(c => `
+                    <tr>
+                        <td>${c.type || '数值矛盾'}</td>
+                        <td>${c.testCode || ''} - ${c.testName || ''}</td>
+                        <td>${c.description || ''}</td>
+                        <td><span class="severity-tag severity-${getSeverityClass(c.severity)}">${c.severity || '中危'}</span></td>
+                    </tr>
+                `).join('')
+                : '<tr><td colspan="4" style="text-align: center; color: #888;">未检测到矛盾</td></tr>';
+
+            const trendCards = trends.length > 0
+                ? trends.map(t => `
+                    <div class="trend-card trend-${getTrendClass(t.direction)}">
+                        <div class="trend-name">${t.testName || t.testCode || ''}</div>
+                        <div class="trend-value">${getTrendIcon(t.direction)} ${t.direction || '平稳'}</div>
+                    </div>
+                `).join('')
+                : '<div style="padding: 20px; text-align: center; color: #888;">暂无趋势数据</div>';
+
+            resultContainer.innerHTML = `
+                <div class="card">
+                    <div class="patient-info">
+                        <div class="info-item">
+                            <span class="label">患者ID</span>
+                            <span class="value">${patientId}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">矛盾检测</span>
+                            <span class="value" style="color: ${contradictions.length > 0 ? '#e74c3c' : '#27ae60'};">${contradictions.length} 项${contradictions.length > 0 ? '异常' : '正常'}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">趋势指标</span>
+                            <span class="value">${trends.length} 项</span>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">🚨 矛盾检测结果</h3>
+                    <table class="contradiction-table">
+                        <thead>
+                            <tr>
+                                <th>矛盾类型</th>
+                                <th>检验项目</th>
+                                <th>描述</th>
+                                <th>严重性</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${contradictionRows}
+                        </tbody>
+                    </table>
+
+                    <h3 class="section-title">📈 趋势分析</h3>
+                    <div class="trend-summary">
+                        ${trendCards}
+                    </div>
+
+                    <h3 class="section-title">📊 指标趋势图</h3>
+                    <div id="trendChart" class="chart-container"></div>
+                </div>
+            `;
+
+            renderTrendChart(trends);
+        }
+
+        function renderTrendChart(trends) {
+            const chartDom = document.getElementById('trendChart');
+            if (!chartDom) return;
+
+            const myChart = echarts.init(chartDom);
+
+            // 模拟趋势数据
+            const dates = ['03-01', '03-08', '03-15', '03-22', '03-29', '04-05'];
+            const option = {
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['空腹血糖', '血红蛋白'],
+                    top: 0
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: dates
+                },
+                yAxis: {
+                    type: 'value',
+                    name: '数值'
+                },
+                series: [
+                    {
+                        name: '空腹血糖',
+                        type: 'line',
+                        data: [4.5, 4.2, 3.2, 8.5, 7.8, 7.2],
+                        smooth: true,
+                        lineStyle: { width: 2 },
+                        itemStyle: { color: '#e74c3c' },
+                        markPoint: {
+                            data: [
+                                { type: 'max', name: '最大值' },
+                                { type: 'min', name: '最小值' }
+                            ]
+                        }
+                    },
+                    {
+                        name: '血红蛋白',
+                        type: 'line',
+                        data: [125, 118, 110, 102, 98, 95],
+                        smooth: true,
+                        lineStyle: { width: 2 },
+                        itemStyle: { color: '#3498db' },
+                        markPoint: {
+                            data: [
+                                { type: 'min', name: '最小值' }
+                            ]
+                        }
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+
+            // 响应式
+            window.addEventListener('resize', () => myChart.resize());
+        }
+
+        function getSeverityClass(severity) {
+            if (!severity) return 'medium';
+            const s = severity.toLowerCase();
+            if (s.includes('高') || s.includes('high')) return 'high';
+            if (s.includes('中') || s.includes('medium')) return 'medium';
+            if (s.includes('低') || s.includes('low')) return 'low';
+            return 'info';
+        }
+
+        function getTrendClass(direction) {
+            if (!direction) return 'stable';
+            const d = direction.toLowerCase();
+            if (d.includes('上升') || d.includes('up')) return 'up';
+            if (d.includes('下降') || d.includes('down')) return 'down';
+            if (d.includes('波动') || d.includes('wave')) return 'wave';
+            return 'stable';
+        }
+
+        function getTrendIcon(direction) {
+            if (!direction) return '→';
+            const d = direction.toLowerCase();
+            if (d.includes('上升') || d.includes('up')) return '↑';
+            if (d.includes('下降') || d.includes('down')) return '↓';
+            if (d.includes('波动') || d.includes('wave')) return '～';
+            return '→';
+        }
+
+        async function batchProcess() {
+            alert('批量处理功能：请使用 CLI 工具或 API 进行批量处理\n\nCLI 命令示例：\npython -m src.cli --csv data/sample_test_records.csv --output reports/');
+        }
+
+        // 回车搜索
+        document.getElementById('patientIdInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPatient();
+            }
+        });
+    </script>
+</body>
+</html>
